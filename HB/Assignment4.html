@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS DOM Assignments</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      transition: background 0.3s, color 0.3s;
+      padding: 20px;
+    }
+
+    .dark-theme {
+      background-color: #121212;
+      color: #fff;
+    }
+
+    .box {
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #333;
+    }
+
+    #newDivContainer .new-div {
+      padding: 8px;
+      background-color: lightblue;
+      margin-top: 5px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dark Theme -->
+  <h2>1. Dark Theme Toggle</h2>
+  <button onclick="toggleTheme()">Toggle Dark Theme</button>
+
+  <hr>
+
+  <!-- Div Creation -->
+  <h2>2. Create New Div</h2>
+  <button onclick="createDiv()">Add New Div</button>
+  <div id="newDivContainer" class="box"></div>
+
+  <hr>
+
+  <!-- Hide/Show Paragraph -->
+  <h2>3. Hide/Show Paragraph</h2>
+  <p id="para">This is a paragraph that can be hidden or shown.</p>
+  <button onclick="togglePara()">Hide/Show</button>
+
+  <hr>
+
+  <!-- Dynamic CSS -->
+  <h2>4. Apply Dynamic CSS</h2>
+  <button onclick="applyCSS()">Apply CSS</button>
+  <div id="dynamicBox" class="box">This box will change style.</div>
+
+  <script>
+    // Dark Theme Toggle
+    function toggleTheme() {
+      document.body.classList.toggle('dark-theme');
+    }
+
+    // Div Creation
+    function createDiv() {
+      const div = document.createElement('div');
+      div.className = 'new-div';
+      div.textContent = 'I am a new div!';
+      document.getElementById('newDivContainer').appendChild(div);
+    }
+
+    // Hide/Show Paragraph
+    function togglePara() {
+      const para = document.getElementById('para');
+      para.classList.toggle('hidden');
+    }
+
+    // Dynamic CSS
+    function applyCSS() {
+      const box = document.getElementById('dynamicBox');
+      box.style.backgroundColor = 'red';
+      box.style.color = 'black';
+      box.style.fontWeight = 'bold';
+      box.style.borderRadius = '10px';
+    }
+  </script>
+
+</body>
+</html>
